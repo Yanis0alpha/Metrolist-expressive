@@ -133,15 +133,32 @@ fun MetrolistTheme(
         onDispose { }
     }
 
+    val expressiveBackdropEnabled = Settings.shared.expressiveBackdropEnabled
+    val expressiveColors =
+        if (expressiveBackdropEnabled) {
+            animatedColorScheme.withExpressiveOpacity(
+                Settings.shared.expressiveBackdropOpacity.coerceIn(0f, 1f),
+                Settings.shared.expressiveCardOpacity.coerceIn(0f, 1f),
+            )
+        } else {
+            animatedColorScheme
+        }
+
     MaterialExpressiveTheme(
-        colorScheme = animatedColorScheme,
+        colorScheme = expressiveColors,
         typography = getAppTypography(),
         shapes = MetrolistShapes,
         motionScheme = motionScheme,
     ) {
         CompositionLocalProvider(LocalIsTv provides isTv) {
             MetrolistHapticsProvider {
-                FocusOutlineProvider(enabled = isTv, content = content)
+                if (expressiveBackdropEnabled) {
+                    ExpressiveBackdrop(colors = animatedColorScheme) {
+                        FocusOutlineProvider(enabled = isTv, content = content)
+                    }
+                } else {
+                    FocusOutlineProvider(enabled = isTv, content = content)
+                }
             }
         }
     }

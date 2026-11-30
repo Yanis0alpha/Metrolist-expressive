@@ -503,3 +503,9 @@ Automatic backups are opt-in and keep the ten newest local archives. Android use
 MLX preserves primary and inline background word groups inside background-marked rows. Sharing retains distinct foreground and background vocals even when they sing the same phrase.
 
 Desktop automatic backups recheck wall-clock deadlines at most five minutes after resume, rather than waiting for a full interval of awake time.
+
+## Android expressive background
+
+Appearance includes an Android-only Expressive background group. The background is enabled by default and draws static, theme-colored Material shapes behind the app content. Only the decorative layer is blurred (Android 12+); older Android versions display the shapes without blur. Disable the setting to restore the unmodified theme.
+
+Background opacity controls the theme background/surface roles; Card and option opacity controls surface-container roles. Both preferences persist and apply immediately. Text and controls are not faded. Explicit component colors, artwork, video and platform-owned windows are not made transparent by these theme settings. Check readability at low opacity in light, dark and pure-black themes and with dialogs, sheets and the expanded player.

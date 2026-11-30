@@ -5758,4 +5758,8 @@
     <string name="car_lights_vivid_description">Boost saturation so soft theme colors stay colorful on LEDs</string>
     <string name="car_lights_send_now">Send colors now</string>
     <string name="car_lights_send_now_description">Push the current theme colors to the lights</string>
+    <string name="expressive_backdrop">Expressive background</string>
+    <string name="expressive_backdrop_description">Blurred Material shapes behind the app. Blur is available on Android 12 and later.</string>
+    <string name="expressive_background_opacity">Background opacity</string>
+    <string name="expressive_card_opacity">Card and option opacity</string>
 </resources>

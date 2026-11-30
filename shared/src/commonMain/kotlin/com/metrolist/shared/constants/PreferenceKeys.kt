@@ -5,6 +5,10 @@
 
 package com.metrolist.shared.constants
 
+val ExpressiveBackdropEnabledKey = "expressiveBackdropEnabled"
+val ExpressiveBackdropOpacityKey = "expressiveBackdropOpacity"
+val ExpressiveCardOpacityKey = "expressiveCardOpacity"
+
 val ListenTogetherEnabledKey = "listenTogetherEnabled"
 val ListenTogetherServerMetadataKey = "listenTogetherServerMetadata"
 val TokenLoginWarningDismissedKey = "tokenLoginWarningDismissed"

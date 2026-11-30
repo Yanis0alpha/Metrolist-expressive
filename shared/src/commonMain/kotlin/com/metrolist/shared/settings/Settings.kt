@@ -94,6 +94,9 @@ import com.metrolist.shared.constants.EqualizerCurrentProfileJsonKey
 import com.metrolist.shared.constants.EqualizerEnabledKey
 import com.metrolist.shared.constants.EqualizerProfilesJsonKey
 import com.metrolist.shared.constants.ExplicitOnlyKey
+import com.metrolist.shared.constants.ExpressiveBackdropEnabledKey
+import com.metrolist.shared.constants.ExpressiveBackdropOpacityKey
+import com.metrolist.shared.constants.ExpressiveCardOpacityKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerArtworkPlaybackKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerCookieArtworkKey
 import com.metrolist.shared.constants.ExpressiveMiniPlayerShapeMotionKey
@@ -401,6 +404,9 @@ class Settings(
     val isPlayerCastButtonVisible: Boolean
         get() = castEnabled && showPlayerCastButton
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.SOLID)
+    var expressiveBackdropEnabled by preference(ExpressiveBackdropEnabledKey, true)
+    var expressiveBackdropOpacity by preference(ExpressiveBackdropOpacityKey, 0.65f)
+    var expressiveCardOpacity by preference(ExpressiveCardOpacityKey, 0.8f)
     var sliderStyle by preference(SliderStyle.DEFAULT)
     var sliderTrackThicknessDp by preference(SliderTrackThicknessDpKey, 5f)
     var playbackSpeed by preference(PlaybackSpeedKey, 1f)

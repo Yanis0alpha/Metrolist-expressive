@@ -87,6 +87,36 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
         tone = SettingsTone.ORANGE,
         subtitle = stringResource(Res.string.settings_appearance_overview),
     ) {
+        if (host.platform == SettingsPlatform.ANDROID) {
+            group("expressiveBackdrop", stringResource(Res.string.expressive_backdrop)) {
+                switch(
+                    id = "expressiveBackdropEnabled",
+                    title = stringResource(Res.string.expressive_backdrop),
+                    description = stringResource(Res.string.expressive_backdrop_description),
+                    checked = settings.expressiveBackdropEnabled,
+                ) { settings.expressiveBackdropEnabled = it }
+                inlineSlider(
+                    id = "expressiveBackdropOpacity",
+                    title = stringResource(Res.string.expressive_background_opacity),
+                    valueLabel = "${(settings.expressiveBackdropOpacity * 100).roundToInt()}${stringResource(Res.string.percent_symbol)}",
+                    value = settings.expressiveBackdropOpacity.coerceIn(0f, 1f),
+                    defaultValue = settings.defaultValue(settings::expressiveBackdropOpacity),
+                    range = 0f..1f,
+                    steps = 99,
+                    enabled = settings.expressiveBackdropEnabled,
+                ) { settings.expressiveBackdropOpacity = it }
+                inlineSlider(
+                    id = "expressiveCardOpacity",
+                    title = stringResource(Res.string.expressive_card_opacity),
+                    valueLabel = "${(settings.expressiveCardOpacity * 100).roundToInt()}${stringResource(Res.string.percent_symbol)}",
+                    value = settings.expressiveCardOpacity.coerceIn(0f, 1f),
+                    defaultValue = settings.defaultValue(settings::expressiveCardOpacity),
+                    range = 0f..1f,
+                    steps = 99,
+                    enabled = settings.expressiveBackdropEnabled,
+                ) { settings.expressiveCardOpacity = it }
+            }
+        }
         group("theme", stringResource(Res.string.appearance_theme)) {
             choice(
                 id = "themeMode",
